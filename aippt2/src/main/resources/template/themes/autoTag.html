@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>themes</title>
+    <style>
+        body {
+            min-height: 100%;
+            padding: 5px 10px 10px 10px;
+            font-family: "Mona Sans", "Mona Sans Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+            word-break: keep-all;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+<p th:if="${error != null}" th:text="${error}" style="color: red;"></p>
+<form method="post" enctype="multipart/form-data">
+    PPT模板JSON文件：<input name="file" type="file" readonly>
+    <br><br>
+    自动标注规则脚本：<textarea name="script" th:text="${script}" style="width: 600px; height: 200px;" required></textarea>
+    <br><br>
+    <button formaction="/themes/autoTag1" type="submit" style="margin-top: 5px;">自动标注</button>
+<!--    <button formaction="/themes" type="submit" style="margin-left: 10px;">同步到低代码平台</button>-->
+</form>
+<h4 th:if="${title != null}" th:text="${title}"></h4>
+<pre th:if="${log != null}" th:text="${log}" style="margin-top: 30px;"></pre>
+<textarea id="output"  th:if="${output != null}" th:text="${output}" style="margin-top: 10px; width: 400px; height: 100px;" readonly></textarea>
+<button th:if="${title != null && output != null}" onclick="download()">下载</button>
+</body>
+</html>
+<script>
+    function download() {
+        let textarea = document.getElementById('output');
+        let content = textarea.value;
+        let blob = new Blob([content], {type: 'text/plain'});
+
+        let a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = document.getElementsByTagName('h4')[0].textContent + ".json";
+        a.click();
+
+        // 释放URL对象
+        setTimeout(() => {
+            URL.revokeObjectURL(a.href);
+        }, 100);
+    }
+</script>

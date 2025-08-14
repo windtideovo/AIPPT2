@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>themes detail</title>
+    <style>
+        span {
+            padding-right: 20px;
+        }
+    </style>
+</head>
+<body>
+<div>
+    <span th:text="'_id: ' + ${entity._id}"></span>
+    <br>
+    <span th:text="'id: ' + ${entity.id}"></span>
+    <span th:text="'type: ' + ${entity.type}"></span>
+    <span th:text="'quantity: ' + ${entity.quantity}"></span>
+    <span th:text="'color: ' + ${entity.color}"></span>
+    <span th:text="'theme: ' + ${entity.theme}"></span>
+    <span th:text="'permission: ' + ${entity.permission}"></span>
+    <span th:text="'coulm1: ' + ${entity.coulm1}"></span>
+    <span th:text="'coulm2: ' + ${entity.coulm2}"></span>
+    <span th:text="'coulm3: ' + ${entity.coulm3}"></span>
+    <span th:text="'coulm4: ' + ${entity.coulm4}"></span>
+    <span th:text="'coulm5: ' + ${entity.coulm5}"></span>
+    <br>
+
+    <pre th:text="${entity.content}"></pre>
+</div>
+</body>
+</html>
